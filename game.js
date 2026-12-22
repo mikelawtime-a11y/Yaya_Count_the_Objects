@@ -1,8 +1,26 @@
 
 const pictures = [
-    "🍎", "🐰", "🎈", "🐱",
-    "🍓", "🦋", "🐶", "🍌",
-    "🐟", "⭐"
+    // Fruits and vegetables
+    "🍎", "🍐", "🍊", "🍋", "🍌",
+    "🍉", "🍇", "🍓", "🍒", "🍑",
+    "🍍", "🥝", "🥭", "🥕", "🍅",
+
+    // Animals
+    "🐰", "🐱", "🐶", "🐭", "🐹",
+    "🦊", "🐻", "🐼", "🐨", "🐯",
+    "🦁", "🐮", "🐷", "🐸", "🐵",
+    "🐘", "🦒", "🦓", "🐥", "🦆",
+    "🐟", "🐢", "🐬", "🐙", "🦋",
+
+    // Toys and objects
+    "🎈", "🎁", "🧸", "🪁", "⚽",
+    "🏀", "🚗", "🚕", "🚌", "🚲",
+    "🚀", "✈️", "🚂", "🚁", "🚢",
+
+    // Nature and food
+    "⭐", "🌙", "☀️", "🌈", "🌻",
+    "🌷", "🌸", "🌳", "🍀", "🍄",
+    "🍦", "🍰", "🍩", "🍪", "🍕"
 ];
 
 let count = 0;
@@ -70,10 +88,24 @@ function checkAnswer(number, button) {
         score++;
 
         document.getElementById("score").textContent = score;
+
         button.classList.add("correct");
+
         message.textContent = "🌟 Great job!";
 
-        setTimeout(newGame, 1500);
+        // Display the reward portrait.
+        const photo = document.createElement("img");
+
+        photo.src = "portrait.jpg";
+        photo.className = "reward-photo";
+        photo.alt = "Well done!";
+
+        objects.innerHTML = "";
+        objects.appendChild(photo);
+
+        // Start the next round after 3 seconds.
+        setTimeout(newGame, 3000);
+
     } else {
         button.classList.add("wrong");
         message.textContent = "Try again! 😊";
