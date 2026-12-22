@@ -1,0 +1,85 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #fff8e9;
+    font-family: Arial, sans-serif;
+    display: grid;
+    place-items: center;
+    color: #253449;
+}
+
+main {
+    width: 95%;
+    max-width: 800px;
+    text-align: center;
+}
+
+h1 {
+    font-size: clamp(36px, 7vw, 65px);
+    margin: 10px;
+}
+
+.score {
+    font-size: 30px;
+    margin: 20px;
+}
+
+#objects {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    background: white;
+    border-radius: 25px;
+    min-height: 240px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.object {
+    width: 20%;
+    font-size: clamp(32px, 10vw, 85px);
+    line-height: 1.3;
+    user-select: none;
+}
+
+#answers {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+button {
+    flex: 1;
+    padding: 18px 5px;
+    font-size: clamp(40px, 8vw, 75px);
+    font-weight: bold;
+    border: none;
+    border-radius: 20px;
+    background: #3986d6;
+    color: white;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+button.correct {
+    background: #35a563;
+}
+
+button.wrong {
+    background: #e87955;
+}
+
+#message {
+    min-height: 35px;
+    font-size: 26px;
+}
