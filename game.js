@@ -26,6 +26,7 @@ const pictures = [
 let count = 0;
 let score = 0;
 let locked = false;
+let nextRoundTimer;
 
 const objects = document.getElementById("objects");
 const answers = document.getElementById("answers");
@@ -103,8 +104,8 @@ function checkAnswer(number, button) {
         objects.innerHTML = "";
         objects.appendChild(photo);
 
-        // Start the next round after 3 seconds.
-        setTimeout(newGame, 3000);
+        // Automatically start the next round after 3 seconds.
+        nextRoundTimer = setTimeout(newGame, 3000);
 
     } else {
         button.classList.add("wrong");
@@ -112,4 +113,23 @@ function checkAnswer(number, button) {
     }
 }
 
+// Skip the reward waiting time.
+function skipReward(event) {
+    if (!locked) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    clearTimeout(nextRoundTimer);
+
+    newGame();
+}
+
+// Mouse click and touchscreen tap.
+document.addEventListener("click", skipReward, true);
+
+// Any keyboard key.
+document.addEventListener("keydown", skipReward, true);
+
+// Start the game.
 newGame();
